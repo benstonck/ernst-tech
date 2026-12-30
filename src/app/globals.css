@@ -1,0 +1,371 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #08192b;
+  --card: #ffffff;
+  --card-foreground: #08192b;
+  --popover: #ffffff;
+  --popover-foreground: #08192b;
+  --primary: #007a72;
+  --primary-foreground: #ffffff;
+  --secondary: #dff4f1;
+  --secondary-foreground: #08192b;
+  --muted: #f3f8f9;
+  --muted-foreground: #4a5d6e;
+  --accent: #dff4f1;
+  --accent-foreground: #08192b;
+  --destructive: #c0362c;
+  --border: #d9e3e8;
+  --input: #c4d2d9;
+  --ring: #00a79f;
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+@theme {
+  /* Brand. The two teals are sampled from the logo. */
+  --color-navy: #08192b;
+  --color-navy-soft: #12283f;
+  --color-teal: #00a79f;
+  --color-teal-deep: #007a72;
+  --color-mint: #dff4f1;
+  --color-mist: #f3f8f9;
+  --color-amber: #e8a33d;
+
+  --text-display: clamp(2.625rem, 1.55rem + 4vw, 4.75rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+  --text-title: clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem);
+  --text-title--line-height: 1.06;
+  --text-title--letter-spacing: -0.03em;
+  --text-section: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  --text-section--line-height: 1.08;
+  --text-section--letter-spacing: -0.03em;
+  --text-lede: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-lede--line-height: 1.6;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading font-semibold text-balance;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* Hexagon from the logo, used as a single shape rather than a pattern. */
+@utility hexagon {
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+/* The brace opens from its point outwards. */
+@utility brace-open-y {
+  animation: brace-open-y 900ms var(--ease-out-soft) both;
+}
+@utility brace-open-x {
+  animation: brace-open-x 900ms var(--ease-out-soft) both;
+}
+@utility rise-in {
+  animation: rise-in 600ms var(--ease-out-soft) both;
+  animation-delay: var(--delay, 0ms);
+}
+/* Connector between the hero brace and the open module. */
+@utility connector-in {
+  animation: fade-in 300ms 800ms both;
+}
+/* Wipes a chart in from the left. */
+@utility wipe-in {
+  animation: wipe-in 1100ms var(--ease-out-soft) both;
+  animation-delay: var(--delay, 0ms);
+}
+/* A line that passes once over a record while it is being checked. */
+@utility scan {
+  animation: scan 900ms ease-in-out both;
+}
+@utility signal {
+  animation: signal 620ms var(--ease-out-soft) both;
+}
+
+@keyframes brace-open-y {
+  from {
+    clip-path: inset(50% -1rem);
+  }
+  to {
+    clip-path: inset(-1rem);
+  }
+}
+@keyframes brace-open-x {
+  from {
+    clip-path: inset(-1rem 50%);
+  }
+  to {
+    clip-path: inset(-1rem);
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes wipe-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes scan {
+  from {
+    top: 0;
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  to {
+    top: 100%;
+    opacity: 0;
+  }
+}
+@keyframes signal {
+  from {
+    transform: translateX(0);
+    opacity: 0.95;
+  }
+  to {
+    transform: translateX(44px);
+    opacity: 0;
+  }
+}
+
+/* Blocks that arrive as they are scrolled to. See components/motion/reveal.tsx. */
+[data-from] {
+  transition:
+    opacity 700ms var(--ease-out-soft),
+    translate 700ms var(--ease-out-soft);
+}
+[data-from]:not([data-seen], [data-from="draw"]) {
+  opacity: 0;
+  translate: 0 28px;
+}
+[data-from="left"]:not([data-seen]) {
+  translate: -36px 0;
+}
+[data-from="right"]:not([data-seen]) {
+  translate: 36px 0;
+}
+.draw-line {
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset 2200ms ease-in-out;
+}
+[data-from]:not([data-seen]) .draw-line {
+  stroke-dashoffset: 1;
+}
+
+/* Accordions. Browsers without ::details-content open them at once. */
+.accordion::details-content {
+  height: 0;
+  overflow: clip;
+  interpolate-size: allow-keywords;
+  transition:
+    height 220ms var(--ease-out-soft),
+    content-visibility 220ms allow-discrete;
+}
+.accordion[open]::details-content {
+  height: auto;
+}
+
+/* Desktop menu panels. */
+.menu-panel {
+  display: none;
+  opacity: 0;
+  scale: 0.97;
+  transform-origin: top;
+  transition:
+    opacity 180ms var(--ease-out-soft),
+    scale 180ms var(--ease-out-soft),
+    display 180ms allow-discrete;
+}
+.menu-panel[data-open] {
+  display: block;
+  opacity: 1;
+  scale: 1;
+  @starting-style {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+[data-slide] .menu-panel {
+  transition: none;
+}
+[data-slide] [data-open] .menu-content {
+  --from: 3.25rem;
+  animation: menu-slide 260ms var(--ease-out-soft);
+}
+[data-slide="previous"] [data-open] .menu-content {
+  --from: -3.25rem;
+}
+@keyframes menu-slide {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from));
+  }
+}
+
+/* Mobile menu. */
+.drawer {
+  opacity: 0;
+  translate: 2.5rem 0;
+  transition:
+    opacity 300ms var(--ease-out-soft),
+    translate 300ms var(--ease-out-soft),
+    overlay 300ms allow-discrete,
+    display 300ms allow-discrete;
+}
+.drawer[open] {
+  opacity: 1;
+  translate: none;
+  @starting-style {
+    opacity: 0;
+    translate: 2.5rem 0;
+  }
+}
+.drawer::backdrop {
+  background: rgb(8 25 43 / 0.4);
+}
+html:has(.drawer[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+/* Floating contact options. */
+.pop-up {
+  display: none;
+  opacity: 0;
+  translate: 0 0.5rem;
+  transition:
+    opacity 150ms var(--ease-out-soft),
+    translate 150ms var(--ease-out-soft),
+    overlay 150ms allow-discrete,
+    display 150ms allow-discrete;
+}
+.pop-up:popover-open {
+  display: flex;
+  opacity: 1;
+  translate: none;
+  @starting-style {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+
+/* Page transitions. The header has its own layer, so it stays still. */
+::view-transition-old(.page) {
+  animation: 140ms ease-in both page-out;
+}
+::view-transition-new(.page) {
+  animation: 320ms var(--ease-out-soft) 80ms both page-in;
+}
+::view-transition-group(site-header) {
+  z-index: 10;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* Printed pages show everything, scrolled to or not. */
+@media print {
+  [data-from],
+  [data-reveal] {
+    opacity: 1 !important;
+    translate: none !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
